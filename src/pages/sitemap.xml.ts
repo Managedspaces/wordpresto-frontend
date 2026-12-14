@@ -7,10 +7,10 @@ export const prerender = true;
 
 const BASE = 'https://wordpresto.com';
 
-function urlEntry(path: string, changefreq: string, priority: number): string {
+function urlEntry(path: string, changefreq: string, priority: number, canonical?: string): string {
   return [
     '  <url>',
-    `    <loc>${BASE}${path}</loc>`,
+    `    <loc>${canonical ?? `${BASE}${path}`}</loc>`,
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority.toFixed(1)}</priority>`,
     '  </url>',
@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
   // Top-level pages come from the shared route registry; Worker profiles are
   // appended from their data source so new Workers appear automatically.
   const staticUrls = xmlRoutes.map((r) =>
-    urlEntry(r.path, r.changefreq ?? 'monthly', r.priority ?? 0.5),
+    urlEntry(r.path, r.changefreq ?? 'monthly', r.priority ?? 0.5, r.canonical),
   );
 
   const workerUrls = workerProfiles.map((p) =>

@@ -12,6 +12,8 @@ const NEGOTIATED_PATHS = new Set([
   '/workers',
   '/sitemap/',
   '/sitemap',
+  '/founder/',
+  '/founder',
   '/pricing/',
   '/pricing',
   '/presto-labs/',

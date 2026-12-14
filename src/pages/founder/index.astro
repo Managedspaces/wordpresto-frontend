@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Masthead from '@/components/Masthead.astro';
+import Footer from '@/components/Footer.astro';
+import founder from '@/data/founder.json';
+import { Content } from '@/content/founder.md';
+
+const personId = 'https://patrickryall.com/#person';
+const softwareId = 'https://wordpresto.com/#software';
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${founder.canonical}#page`,
+      url: founder.canonical,
+      name: founder.h1,
+      description: founder.description,
+      mainEntity: { '@id': personId },
+      about: { '@id': softwareId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: founder.name,
+      url: 'https://patrickryall.com/',
+      jobTitle: founder.jobTitle,
+      image: 'https://patrickryall.com/images/patrick-ryall.webp',
+      sameAs: [
+        'https://uniurl.app/patrickryall',
+        'https://www.linkedin.com/in/patrickryall/',
+        'https://x.com/PadraigOraghail',
+      ],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': softwareId,
+      name: 'Word Presto',
+      url: 'https://wordpresto.com/',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      creator: { '@id': personId },
+    },
+  ],
+}];
+---
+
+<BaseLayout pageTitle={founder.h1} seoTitle={founder.title} description={founder.description} canonical={founder.canonical} jsonLd={jsonLd}>
+  <Masthead />
+  <main id="main-content" class="founder">
+    <article aria-labelledby="founder-title">
+      <header class="founder-header">
+        <div>
+          <p class="founder-label">About Word Presto</p>
+          <h1 id="founder-title">{founder.h1}</h1>
+          <p class="founder-name"><strong>{founder.name}</strong> · {founder.jobTitle}</p>
+        </div>
+        <img src={founder.portrait} alt={founder.name} width="800" height="800" decoding="async" />
+      </header>
+      <div class="founder-copy"><Content /></div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .founder { width: min(100% - 2.5rem, 58rem); margin: 0 auto; padding: clamp(2.5rem, 8vw, 6rem) 0; }
+  .founder-header { display: grid; align-items: center; gap: 1.5rem; border-bottom: 1px solid var(--wp-border-strong); padding-bottom: 2rem; }
+  .founder-label { font: 600 var(--wp-text-xs)/1.4 var(--wp-font-mono); color: var(--wp-accent-ink-hover); text-transform: uppercase; letter-spacing: .12em; }
+  h1 { font: 600 clamp(2.5rem, 7vw, 4.5rem)/1 var(--wp-font-serif); margin: .55rem 0 1rem; text-wrap: balance; }
+  .founder-name { color: var(--wp-text-secondary); }
+  .founder-header img { width: min(100%, 12rem); height: auto; aspect-ratio: 1; border: 1px solid var(--wp-ink); }
+  .founder-copy { max-width: 42rem; padding-top: 1.75rem; }
+  .founder-copy :global(h2) { font: 600 var(--wp-text-2xl)/1.1 var(--wp-font-serif); margin: 2rem 0 .65rem; }
+  .founder-copy :global(a) { color: var(--wp-accent-ink-hover); text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }
+  .founder-copy :global(a:focus-visible) { outline: 2px solid var(--wp-accent-ink-hover); outline-offset: 3px; }
+  .founder-copy :global(ul) { padding-inline-start: 1.25rem; }
+  .founder-copy :global(li + li) { margin-top: .25rem; }
+  @media (min-width: 42rem) {
+    .founder-header { grid-template-columns: minmax(0, 1fr) 12rem; }
+  }
+</style>

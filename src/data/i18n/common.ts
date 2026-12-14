@@ -21,6 +21,7 @@ export interface CommonStrings {
   home: string;
   siteMap: string;
   contact: string;
+  meetFounder: string;
   howItWorks: string;
   astroCms: string;
   cmsConnected: string;
@@ -47,6 +48,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Home',
     siteMap: 'Sitemap',
     contact: 'Contact',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'How it works',
     astroCms: 'Astro + CMS builds',
     cmsConnected: 'CMS-connected',
@@ -71,6 +73,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Página inicial',
     siteMap: 'Mapa do site',
     contact: 'Contacto',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'Como funciona',
     astroCms: 'Astro + Compilações CMS',
     cmsConnected: 'Ligado ao CMS',
@@ -95,6 +98,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Início',
     siteMap: 'Mapa do site',
     contact: 'Contato',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'Como funciona',
     astroCms: 'Astro + Compilações do CMS',
     cmsConnected: 'Conectado ao CMS',
@@ -119,6 +123,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Inicio',
     siteMap: 'Mapa del sitio',
     contact: 'Contacto',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'Cómo funciona',
     astroCms: 'Astro + compilaciones de CMS',
     cmsConnected: 'Conectado a CMS',
@@ -143,6 +148,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Startseite',
     siteMap: 'Sitemap',
     contact: 'Kontakt',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'So funktioniert es',
     astroCms: 'Astro + CMS-Builds',
     cmsConnected: 'CMS-verbunden',
@@ -167,6 +173,7 @@ export const commonStrings: Record<Locale, CommonStrings> = {
     home: 'Accueil',
     siteMap: 'Plan du site',
     contact: 'Contact',
+    meetFounder: 'Meet the Founder',
     howItWorks: 'Comment ça marche',
     astroCms: 'Astro + Versions du CMS',
     cmsConnected: 'Connecté au CMS',

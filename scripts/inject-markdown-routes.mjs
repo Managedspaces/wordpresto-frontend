@@ -61,7 +61,77 @@ const markdownRoutes = [
     headers: MD_HEADERS,
   },
   {
-    src: '^/pricing/?$',
+    src: '^/founder/?
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/pricing/index.md',
+    headers: MD_HEADERS,
+  },
+  {
+    src: '^/presto-labs/?$',
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/presto-labs/index.md',
+    headers: MD_HEADERS,
+  },
+  // Homepage locale mirrors (src/data/i18n/home.ts) — see context.md.
+  ...['pt', 'pt-br', 'es', 'de', 'fr'].map((locale) => ({
+    src: `^/${locale}/?$`,
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: `/${locale}/index.md`,
+    headers: MD_HEADERS,
+  })),
+];
+
+const fsIndex = config.routes.findIndex((r) => r.handle === 'filesystem');
+if (fsIndex === -1) {
+  console.error('[inject-markdown-routes] ERROR: "handle: filesystem" not found in config.json');
+  process.exit(1);
+}
+
+config.routes.splice(fsIndex, 0, ...markdownRoutes);
+
+writeFileSync(configPath, JSON.stringify(config, null, '\t'));
+console.log(
+  `[inject-markdown-routes] Injected ${markdownRoutes.length} markdown negotiation routes at position ${fsIndex} (before filesystem handler)`
+);
+,
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/founder/index.md',
+    headers: MD_HEADERS,
+  },
+  {
+    src: '^/pricing/?
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/pricing/index.md',
+    headers: MD_HEADERS,
+  },
+  {
+    src: '^/presto-labs/?$',
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/presto-labs/index.md',
+    headers: MD_HEADERS,
+  },
+  // Homepage locale mirrors (src/data/i18n/home.ts) — see context.md.
+  ...['pt', 'pt-br', 'es', 'de', 'fr'].map((locale) => ({
+    src: `^/${locale}/?$`,
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: `/${locale}/index.md`,
+    headers: MD_HEADERS,
+  })),
+];
+
+const fsIndex = config.routes.findIndex((r) => r.handle === 'filesystem');
+if (fsIndex === -1) {
+  console.error('[inject-markdown-routes] ERROR: "handle: filesystem" not found in config.json');
+  process.exit(1);
+}
+
+config.routes.splice(fsIndex, 0, ...markdownRoutes);
+
+writeFileSync(configPath, JSON.stringify(config, null, '\t'));
+console.log(
+  `[inject-markdown-routes] Injected ${markdownRoutes.length} markdown negotiation routes at position ${fsIndex} (before filesystem handler)`
+);
+,
     has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
     dest: '/pricing/index.md',
     headers: MD_HEADERS,

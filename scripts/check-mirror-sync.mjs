@@ -110,6 +110,7 @@ const contentPages = [
   { route: '/prestobot/', md: 'prestobot/index.md' },
   { route: '/pricing/', md: 'pricing/index.md' },
   { route: '/presto-labs/', md: 'presto-labs/index.md' },
+  { route: '/founder/', md: 'founder/index.md' },
   // Homepage locale mirrors (src/data/i18n/home.ts) — see context.md.
   { route: '/pt/', md: 'pt/index.md' },
   { route: '/pt-br/', md: 'pt-br/index.md' },
@@ -172,7 +173,7 @@ if (sitemapXml === null) {
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   sitemapUrls = locs.length;
   for (const loc of locs) {
-    const route = loc.replace(BASE, '') || '/';
+    const route = new URL(loc, BASE).pathname;
     const html = readFile(htmlPathForRoute(route));
     if (html === null) continue; // server-rendered routes have no static html
     if (htmlIsNoindex(html)) {

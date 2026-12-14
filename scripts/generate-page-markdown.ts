@@ -1,3 +1,4 @@
+import founder from '../src/data/founder.json';
 /**
  * Generates Markdown mirror files from the shared data sources.
  * Output:
@@ -701,6 +702,27 @@ for (const article of pillarArticles) {
   writeMirror(`pages/${article.slug}.md`, md);
   writeMirror(`${article.slug}/index.md`, md);
 }
+
+// Founder page: the same body and metadata as the Astro page.
+const founderBody = readFileSync(join(ROOT, 'src/content/founder.md'), 'utf8').trim();
+const founderMd = [
+  '---',
+  'title: ' + JSON.stringify(founder.title),
+  'description: ' + JSON.stringify(founder.description),
+  'canonical: ' + JSON.stringify(founder.canonical),
+  'lang: "en"',
+  '---',
+  '',
+  '# ' + founder.h1,
+  '',
+  '**' + founder.name + ' · ' + founder.jobTitle + '**',
+  '',
+  '![' + founder.name + '](' + founder.portrait + ')',
+  '',
+  founderBody,
+  '',
+].join('\n');
+writeMirror('founder/index.md', founderMd);
 
 // Worker profiles
 for (const w of workerProfiles) {
