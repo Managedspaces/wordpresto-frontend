@@ -20,6 +20,8 @@ import { LOCALES, DEFAULT_LOCALE, localeHref } from '@/i18n/locales';
 import { TEAM_ORDER, TEAM_META } from '@/data/workerRegistry';
 import { pillarArticles, pillarPath, pillarMarkdownPath } from '@/data/pillars';
 
+import founder from '@/data/founder.json';
+
 export type RouteGroup = 'main' | 'machine';
 
 export type ChangeFreq =
@@ -48,6 +50,8 @@ export interface SiteRoute {
   priority?: number;
   /** Markdown mirror URL, when the page has one. */
   markdown?: string;
+  /** Canonical absolute URL for a route served on a different canonical host. */
+  canonical?: string;
 }
 
 export const siteRoutes: SiteRoute[] = [
@@ -256,6 +260,17 @@ export const siteRoutes: SiteRoute[] = [
     changefreq: 'monthly',
     priority: 0.3,
     markdown: '/sitemap.md',
+  },
+  {
+    path: founder.path,
+    label: 'Meet the Founder',
+    description: founder.description,
+    canonical: founder.canonical,
+    group: 'main',
+    inXml: true,
+    changefreq: 'yearly',
+    priority: 0.4,
+    markdown: '/founder/index.md',
   },
   {
     path: '/privacy/',

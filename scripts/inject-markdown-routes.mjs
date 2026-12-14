@@ -61,6 +61,12 @@ const markdownRoutes = [
     headers: MD_HEADERS,
   },
   {
+    src: '^/founder/?$',
+    has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
+    dest: '/founder/index.md',
+    headers: MD_HEADERS,
+  },
+  {
     src: '^/pricing/?$',
     has: [{ type: 'header', key: 'accept', value: ACCEPT_MD }],
     dest: '/pricing/index.md',
