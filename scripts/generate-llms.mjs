@@ -95,6 +95,15 @@ const pageResources = [
     focus: 'Pricing model, credit plans and top-up packs. Live plan prices are served on the pricing page from the app.',
   },
   {
+    title: 'Meet the Founder',
+    htmlPath: '/founder/',
+    canonical: 'https://www.wordpresto.com/founder/',
+    markdownPath: '/founder/index.md',
+    legacyMarkdownPath: '/founder/index.md',
+    sourcePath: 'founder/index.md',
+    focus: 'Patrick Ryall, the developer behind Word Presto.',
+  },
+  {
     title: 'Presto Labs',
     htmlPath: '/presto-labs/',
     markdownPath: '/presto-labs/index.md',
@@ -185,7 +194,7 @@ for (const resource of allResources) {
   sitemapLines.push(
     `### ${resource.title}`,
     '',
-    `- HTML: ${SITE_URL}${resource.htmlPath}`,
+    `- HTML: ${resource.canonical ?? `${SITE_URL}${resource.htmlPath}`}`,
     `- Markdown: ${SITE_URL}${resource.markdownPath}`,
     `- Legacy Markdown: ${SITE_URL}${resource.legacyMarkdownPath}`,
     `- Focus: ${resource.focus}`,
@@ -226,7 +235,7 @@ for (const resource of allResources) {
   fullLines.push(
     `# ${resource.title}`,
     '',
-    `Canonical: ${SITE_URL}${resource.htmlPath}`,
+    `Canonical: ${resource.canonical ?? `${SITE_URL}${resource.htmlPath}`}`,
     `Markdown: ${SITE_URL}${resource.markdownPath}`,
     '',
     markdown,
